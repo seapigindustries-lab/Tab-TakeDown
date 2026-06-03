@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <style>
+    body {
+      width: 300px;
+      padding: 0;
+      margin: 0;
+      font-family: Tahoma, sans-serif;
+      font-size: 11px;
+    }
+    .window {
+      background: linear-gradient(to bottom, #245edb, #3a6ea5);
+      border-radius: 8px 8px 0 0;
+      padding: 3px;
+    }
+    .title-bar {
+      color: white;
+      font-weight: bold;
+      font-size: 13px;
+      text-shadow: 1px 1px 1px #1a3a7a;
+      padding: 4px 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .title-icon {
+      width: 16px;
+      height: 16px;
+      background: linear-gradient(135deg, #f0e68c, #ffd700);
+      border-radius: 3px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      font-weight: bold;
+      color: #333;
+    }
+    .content {
+      background: #ece9d8;
+      border-radius: 8px;
+      margin: 3px;
+      padding: 15px;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.5);
+    }
+    p {
+      color: #003399;
+      margin: 0 0 12px 0;
+      line-height: 1.4;
+    }
+    .divider {
+      height: 1px;
+      background: #a8a390;
+      margin: 12px 0;
+      box-shadow: 0 1px 0 white;
+    }
+    .section-label {
+      color: #003399;
+      font-weight: bold;
+      margin-bottom: 5px;
+      display: block;
+    }
+    select {
+      width: 100%;
+      font-family: Tahoma, sans-serif;
+      font-size: 11px;
+      margin-bottom: 10px;
+      padding: 3px;
+    }
+    .button-row {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+    }
+    button {
+      background: linear-gradient(to bottom, #ece9d8, #d4d0c8);
+      border: 1px solid #0f2460;
+      border-radius: 3px;
+      padding: 4px 15px;
+      font-family: Tahoma, sans-serif;
+      font-size: 11px;
+      cursor: pointer;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.5), 0 1px 2px rgba(0,0,0,0.3);
+    }
+    button:hover {
+      background: linear-gradient(to bottom, #f5f5f0, #e0dcd0);
+    }
+    button:active {
+      background: linear-gradient(to bottom, #c8c4b8, #d4d0c8);
+      box-shadow: inset 0 1px 3px rgba(0,0,0,0.2);
+    }
+    button.delete {
+      background: linear-gradient(to bottom, #e8a8a8, #d88080);
+    }
+    button.delete:hover {
+      background: linear-gradient(to bottom, #f0b8b8, #e09090);
+    }
+    .no-saved {
+      color: #666;
+      font-style: italic;
+      text-align: center;
+      padding: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="window">
+    <div class="title-bar">
+      <img class="title-icon" src="Assets/TabTakeDown-LightMode-Toolbar-Icon.png" alt="">
+      Tab Take Down
+    </div>
+  </div>
+  <div class="content">
+    <p>Save your open tabs as an HTML file, or load a previously saved session.</p>
+    
+    <span class="section-label">Saved Sessions:</span>
+    <select id="savedSessions">
+      <option value="">-- No saved sessions --</option>
+    </select>
+    
+    <div class="button-row">
+      <button id="loadSession">Load</button>
+      <button id="renameSession">Rename</button>
+      <button id="deleteSession" class="delete">Delete</button>
+    </div>
+    
+    <div class="divider"></div>
+    
+    <span class="section-label">Save Current Tabs</span>
+    <div class="button-row">
+      <button id="saveTabs">Save Tabs</button>
+    </div>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
